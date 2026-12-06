@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-MKKD62VLDH"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-MKKD62VLDH');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hoard | Brayden Hord</title>
+  <meta name="description" content="Hoard: a free, open-source password vault encrypted on your device with post-quantum encryption and unlocked by your YubiKey. No server, no account.">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="img/apple-icon-180x180.png">
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
+  <link rel="manifest" href="img/manifest.json">
+  <meta name="theme-color" content="#f7f4ee">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..600,30..100,0..1;1,9..144,400..600,30..100,0..1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    /* Privacy page: long-form reading. Tighten the prose column and
+       give h2s a quiet kicker-style label-row treatment. */
+    .privacy-body { max-width: 68ch; margin: 0 auto; }
+    .privacy-body h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 0.6vw + 1.2rem, 1.7rem);
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      margin: 40px 0 12px;
+      font-variation-settings: "opsz" 80, "SOFT" 50;
+    }
+    .privacy-body h2 + p { margin-top: 0; }
+    .privacy-body p {
+      font-size: 1.02rem;
+      line-height: 1.7;
+      color: var(--ink-soft);
+      margin: 0 0 14px;
+    }
+    .privacy-body code {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+      background: var(--bg-sunken);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 6px;
+      color: var(--ink);
+    }
+    .privacy-body strong { color: var(--ink); font-weight: 600; }
+    .privacy-meta {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+  </style>
+</head>
+<body>
+  <header-component></header-component>
+  <canvas id="gameOfLifeCanvas" aria-hidden="true"></canvas>
+
+  <main class="site-main">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-meta">
+        <span class="kicker kicker--accent">tool</span>
+        <span class="kicker">free · open source · 2026</span>
+      </div>
+
+      <h1>
+        Hoard<span class="accent">.</span>
+      </h1>
+
+      <p class="hero-lede">
+        A password vault that lives in one encrypted file and opens only
+        with your YubiKey. Post-quantum encryption, no server, no account,
+        nothing to subscribe to. I built it so my family could stop keeping
+        passwords in a notes app.
+      </p>
+      <p>
+        <a class="btn" href="https://hoard-vault.pages.dev" rel="noopener">Open Hoard <span aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn--ghost" href="https://hoard-vault.pages.dev/help.html" rel="noopener">How it works</a>
+        <a class="btn btn--ghost" href="https://github.com/hord-brayden/hoard" rel="noopener">Source code</a>
+      </p>
+    </section>
+
+    <!-- LONG-FORM -->
+    <section class="section">
+      <div class="container container--wide">
+        <article class="privacy-body">
+
+          <p class="privacy-meta">age encryption · ML-KEM-768 + X25519 · WebAuthn PRF · static site</p>
+
+          <h2>What it does</h2>
+          <p>
+            Hoard keeps your logins, two-factor codes, API keys and secure
+            notes in a single <code>.hoard</code> file. The file is
+            encrypted on your own device, and the only things that open it
+            are your YubiKey (touched, with its PIN) or a printed
+            Emergency Kit code you keep in a safe. Lose your laptop, leak
+            the file to the cloud, get phished by a look-alike site: none of
+            it opens the vault.
+          </p>
+
+          <h2>Why post-quantum</h2>
+          <p>
+            Data encrypted today can be stored and broken later, once large
+            quantum computers exist. Each Hoard vault is locked with NIST's
+            new ML-KEM standard <em>and</em> the classic X25519, and the
+            keys that unlock it are symmetric secrets that quantum computers
+            barely dent. The encryption itself is done by
+            <a href="https://age-encryption.org" rel="noopener">age</a>, not
+            something homemade.
+          </p>
+
+          <h2>Why it isn't hosted here</h2>
+          <p>
+            Hoard runs at its own address,
+            <a href="https://hoard-vault.pages.dev" rel="noopener">hoard-vault.pages.dev</a>,
+            on purpose. A password vault shouldn't share a web origin with
+            anything else (this site loads analytics, for one), and its own
+            address lets it ship strict security headers that block it from
+            sending anything over the network at all. Your YubiKey is tied to
+            that exact address, so a copycat site can't unlock your vault.
+          </p>
+
+          <h2>Read more</h2>
+          <ul>
+            <li><a href="https://hoard-vault.pages.dev/help.html" rel="noopener">How Hoard works</a>: the plain-language guide, from setup to staying safe.</li>
+            <li><a href="https://hoard-vault.pages.dev/security.html" rel="noopener">Security design</a>: the technical write-up for reviewers and auditors.</li>
+            <li><a href="https://github.com/hord-brayden/hoard" rel="noopener">github.com/hord-brayden/hoard</a>: every line of code, MIT licensed.</li>
+          </ul>
+
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <button type="button" id="golExit" class="gol-exit btn--ghost">Back to the page</button>
+
+  <footer-component></footer-component>
+  <script src="js/site.js"></script>
+</body>
+</html>
